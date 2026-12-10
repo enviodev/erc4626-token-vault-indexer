@@ -1,17 +1,16 @@
+# yaml-language-server: $schema=./node_modules/envio/evm.schema.json
 name: Erc4626
 description: Token Vault Indexer
-networks:
+field_selection:
+  transaction_fields:
+    - hash
+chains:
   - id: 137
     start_block: 0
     contracts:
       - name: ERC4626
         abi_file_path: abis/erc4626-abi.json
         address: "0x4A7CfE3ccE6E88479206Fefd7b4dcD738971e723" # ERC4626-Wrapped Aave v2 DAI (wa2-DAI)
-        handler: ./src/EventHandlers.js
         events:
           - event: "Deposit"
-            requiredEntities:
-              - name: "TokenVault"
           - event: "Withdraw"
-            requiredEntities:
-              - name: "TokenVault"
