@@ -1,16 +1,24 @@
 {
-  "name": "test",
+  "name": "erc4626-token-vault-indexer",
   "version": "0.1.0",
+  "type": "module",
   "scripts": {
     "codegen": "envio codegen",
-    "start": "node generated/src/Index.bs.js"
+    "dev": "envio dev",
+    "start": "envio start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --test-timeout=20000"
   },
   "devDependencies": {
-    "rescript": "10.1.4"
+    "@types/node": "24.12.2",
+    "typescript": "6.0.3",
+    "vitest": "4.1.12"
   },
   "dependencies": {
-    "bignumber.js": "^9.1.2",
-    "envio": "0.0.22",
-    "ethers": "^5"
+    "bignumber.js": "9.3.1",
+    "envio": "3.20.0"
+  },
+  "engines": {
+    "node": ">=22.15.0"
   }
 }

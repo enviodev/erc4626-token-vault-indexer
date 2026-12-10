@@ -13,31 +13,36 @@ The schema includes three main types: `TokenVault`, `Deposit`, and `Withdrawal`.
 
 ## Setup
 
-1. Install [Envio CLI](https://docs.envio.dev/docs/installation) by following the installation instructions.
+You need Node.js 22.15 or newer, [pnpm](https://pnpm.io/installation) and Docker.
 
-2. Clone this repository:
+1. Clone this repository:
 ```bash
-git clone https://github.com/en0c-026/erc4626-indexer
-cd erc4626-indexer
+git clone https://github.com/enviodev/erc4626-token-vault-indexer
+cd erc4626-token-vault-indexer
 ```
 
-3. Install dependencies:
+2. Install dependencies:
 ```bash
-npm install
+pnpm install
 ```
 
-4. Configure config.yaml:
-- Update the `address` field your ERC4626 contract address.
-- If necessary update the newtork `id`.
+3. Configure config.yaml:
+- Update the `address` field to your ERC4626 contract address.
+- If necessary, update the chain `id`.
 
 ## Build and Run
 
-To build the indexer and generate types:
+To generate types:
 ```bash
-envio codegen
+pnpm codegen
 ```
 
 To run the indexer:
 ```bash
-envio dev
+pnpm dev
+```
+
+To run the tests:
+```bash
+pnpm test
 ```
